@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Calme – Mental Health Support</title>
+
+<style>
+/* ========= GENERAL ========= */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f5f9ff;
+  color: #1a2733;
+  transition: 0.4s ease-in-out;
+}
+
+/* ========= HEADER (NOW CENTERED) ========= */
+header {
+  position: sticky;
+  top: 0;
+  background: #ffffffdd;
+  backdrop-filter: blur(8px);
+  padding: 18px 0;
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  color: #206a9e;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  z-index: 100;
+}
+
+/* ========= QUOTES ========= */
+.quote-box {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 20px;
+  color: #2b4d6b;
+  font-weight: 500;
+  min-height: 50px;
+  opacity: 0;
+  transition: opacity 1.3s ease-in-out;
+}
+
+/* ========= CONTAINER ========= */
+.container {
+  max-width: 1100px;
+  margin: 30px auto 60px;
+  padding: 0 20px;
+}
+
+.switch-btns {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.switch-btns button {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 10px;
+  background: #dbe9f8;
+  color: #206a9e;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.switch-btns button.active {
+  background: #206a9e;
+  color: #fff;
+}
+
+/* ========= HELPLINE CARDS ========= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.tile {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.tile:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 26px rgba(0,0,0,0.12);
+}
+
+.tile h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: #184e74;
+}
+
+.tile p {
+  margin: 6px 0;
+  font-size: 15px;
+  color: #2c3e50;
+}
+
+/* Buttons */
+.btns {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-call, .btn-web {
+  padding: 8px 14px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.btn-call { background: #28a085; }
+.btn-web  { background: #206a9e; }
+
+.btn-call:hover, .btn-web:hover {
+  transform: scale(1.05);
+}
+
+/* ========= INFO SECTIONS ========= */
+.info-section {
+  background: #ffffff;
+  padding: 22px 18px;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+  margin-top: 40px;
+}
+
+/* ========= FOOTER ========= */
+footer {
+  text-align: center;
+  margin: 40px 0 20px;
+  font-size: 14px;
+  color: #5a6b7a;
+}
+
+/* ========= CHATBOT ========= */
+.chatbot-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #206a9e;
+  color: #fff;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  z-index: 300;
+  font-size: 15px;
+}
+
+.chatbot-window {
+  position: fixed;
+  bottom: 85px;
+  right: 25px;
+  width: 300px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 26px rgba(0,0,0,0.2);
+  display: none;
+  flex-direction: column;
+  max-height: 430px;
+  overflow: hidden;
+  z-index: 300;
+}
+
+.chat-header {
+  background: #206a9e;
+  color: #fff;
+  padding: 12px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.chat-body {
+  padding: 10px;
+  flex: 1;
+  overflow-y: auto;
+  font-size: 14px;
+}
+
+.chat-msg.bot {
+  background: #dbe9f8;
+  color: #184e74;
+}
+
+.chat-msg.user {
+  background: #28a085;
+  color: #fff;
+}
+
+.chat-msg {
+  margin: 6px 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  display: inline-block;
+  max-width: 80%;
+}
+
+.chat-option {
+  padding: 8px 12px;
+  background: #206a9e;
+  color: #fff;
+  border-radius: 8px;
+  margin: 6px 0;
+  cursor: pointer;
+  font-size: 13px;
+  display: inline-block;
+}
+
+.chat-input {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #d0d7df;
+}
+
+.chat-input button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: #206a9e;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ========= DARK MODE (FIXED + HIGH CONTRAST) ========= */
+.dark-mode {
+  background: #12151c;
+  color: #e8ecf5;
+}
+
+.dark-mode header {
+  background: #1e2430dd;
+  color: #b7d8f0;
+}
+
+.dark-mode .tile {
+  background: #1e2430;
+  color: #e8ecf5;
+}
+
+.dark-mode .tile h3 {
+  color: #b7d8f0;
+}
+
+.dark-mode .tile p {
+  color: #c7cede;
+}
+
+.dark-mode .info-section {
+  background: #1e2430;
+  color: #e8ecf5;
+}
+
+.dark-mode .btn-web { background: #3a7adf; }
+.dark-mode .btn-call { background: #3ba48a; }
+
+.dark-mode .chatbot-window {
+  background: #1e2430;
+  color: #e8ecf5;
+}
+
+.dark-toggle {
+  position: fixed;
+  top: 20px;
+  right: 25px;
+  background: #206a9e;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 50px;
+  cursor: pointer;
+  border: none;
+  z-index: 500;
+}
+
+</style>
+</head>
+<body>
+
+<header>Calme</header>
+
+<div class="quote-box" id="quoteBox" aria-live="polite"></div>
+
+<div class="container">
+
+  <div class="switch-btns">
+    <button class="active" onclick="show('india', event)">India Help Lines</button>
+    <button onclick="show('global', event)">International Support</button>
+  </div>
+
+  <!-- INDIA HELPLINES -->
+  <div id="india" class="section">
+    <div class="grid">
+
+      <div class="tile">
+        <h3>Tele-MANAS (Govt of India)</h3>
+        <p>Free nationwide mental‑health counselling (24×7)</p>
+        <p><strong>Call:</strong> 14416 | 1800‑891‑4416</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:14416">Call 14416</a>
+          <a class="btn-call" href="tel:18008914416">Call 18008914416</a>
+          <a class="btn-web" href="https://telemanas.mohfw.gov.in/" target="_blank" rel="noopener">Website</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>KIRAN Helpline</h3>
+        <p>Mental‑health rehabilitation support (Govt helpline)</p>
+        <p><strong>Call:</strong> 1800‑599‑0019</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:18005990019">Call</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>Vandrevala Foundation</h3>
+        <p>24×7 emotional support (crisis counselling)</p>
+        <p><strong>Call:</strong> 1860‑266‑2345</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:18602662345">Call</a>
+          <a class="btn-web" href="https://vandrevalafoundation.com/" target="_blank" rel="noopener">Website</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>AASRA</h3>
+        <p>Suicide prevention &amp; emotional support</p>
+        <p><strong>Call:</strong> +91‑9820466726</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:+919820466726">Call</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>iCALL (TISS)</h3>
+        <p>Phone &amp; email counselling &amp; emotional support</p>
+        <p><strong>Call:</strong> +91‑22‑25521111 | +91‑9152987821</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:+912225521111">Call</a>
+          <a class="btn-call" href="tel:+919152987821">Alt Call</a>
+          <a class="btn-web" href="https://icallhelpline.org/" target="_blank" rel="noopener">Website</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>One Life</h3>
+        <p>Suicide prevention (national)</p>
+        <p><strong>Call:</strong> 78930‑78930</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:7893078930">Call</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>Jeevan Aastha</h3>
+        <p>Counselling &amp; emotional support</p>
+        <p><strong>Call:</strong> 1800‑233‑3330</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:18002333330">Call</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>National De‑Addiction Helpline</h3>
+        <p>Support for addiction &amp; mental health</p>
+        <p><strong>Call:</strong> 1800‑11‑0031</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:1800110031">Call</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>Women’s Helpline (National)</h3>
+        <p>Women safety &amp; support line</p>
+        <p><strong>Call:</strong> 181</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:181">Call</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- GLOBAL HELPLINES -->
+  <div id="global" class="section" style="display:none;">
+    <div class="grid">
+
+      <div class="tile">
+        <h3>Befrienders Worldwide</h3>
+        <p>Global emotional support helpline directory</p>
+        <div class="btns">
+          <a class="btn-web" href="https://www.befrienders.org/" target="_blank" rel="noopener">Visit</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>International Suicide Hotline Directory</h3>
+        <p>Worldwide crisis hotline list</p>
+        <div class="btns">
+          <a class="btn-web" href="https://www.opencounseling.com/suicide-hotlines" target="_blank" rel="noopener">Open</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>USA – 988 Lifeline</h3>
+        <p>24×7 suicide &amp; crisis support</p>
+        <p><strong>Call/Text:</strong> 988</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:988">Call/Text</a>
+          <a class="btn-web" href="https://988lifeline.org/" target="_blank" rel="noopener">Website</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>UK/Ireland – Samaritans</h3>
+        <p>Crisis &amp; emotional support</p>
+        <p><strong>Freephone:</strong> 116 123</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:116123">Call</a>
+          <a class="btn-web" href="https://www.samaritans.org/" target="_blank" rel="noopener">Website</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>Australia – Lifeline</h3>
+        <p>Domestic crisis support &amp; prevention</p>
+        <p><strong>Call:</strong> 13 11 14</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:131114">Call</a>
+          <a class="btn-web" href="https://www.lifeline.org.au/" target="_blank" rel="noopener">Website</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2>About Calme</h2>
+    <p>Calme is a gentle, non‑judgmental space built to help you find trusted mental‑health and emotional‑support helplines quickly. You deserve care, support and peace — and you are not alone.</p>
+  </div>
+
+  <div class="info-section">
+    <h2>Disclaimer</h2>
+    <p>This website does not offer medical or emergency services. If you or someone is in immediate danger, please contact your local emergency number or visit the nearest hospital.</p>
+  </div>
+
+</div>
+
+<footer>Made with love and care for you ❤️</footer>
+
+<!-- DARK MODE -->
+<button class="dark-toggle" onclick="toggleDark()" aria-pressed="false">🌙</button>
+
+<!-- CHATBOT -->
+<button class="chatbot-btn" onclick="toggleChat()" aria-expanded="false">🤖 Talk to me</button>
+
+<div class="chatbot-window" id="chatbotWindow" aria-hidden="true">
+  <div class="chat-header">Calme Chat</div>
+  <div class="chat-body" id="chatBody" role="log" aria-live="polite"></div>
+
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Type a message..." aria-label="Message input">
+    <button onclick="sendChat()">Send</button>
+  </div>
+</div>
+
+<script>
+/* ========= SECTION SWITCH ========= */
+function show(sec, evt){
+  document.getElementById('india').style.display = sec === 'india' ? 'block' : 'none';
+  document.getElementById('global').style.display = sec === 'global' ? 'block' : 'none';
+  document.querySelectorAll('.switch-btns button').forEach(btn => btn.classList.remove('active'));
+  if(evt && evt.currentTarget) evt.currentTarget.classList.add('active');
+}
+
+/* ========= QUOTES ========= */
+const quotes=[
+  "You are important.",
+  "You matter more than you realise.",
+  "Your feelings are valid.",
+  "It's okay to ask for help.",
+  "You deserve peace.",
+  "You are not alone.",
+  "One step at a time is enough.",
+  "Healing takes time — and that’s okay.",
+  "You are stronger than you think.",
+  "Better days are coming."
+];
+
+let qi=0;
+const qb=document.getElementById("quoteBox");
+
+function changeQuote(){
+  qb.style.opacity=0;
+  setTimeout(()=>{
+    qb.textContent=quotes[qi];
+    qb.style.opacity=1;
+    qi=(qi+1)%quotes.length;
+  },600);
+}
+
+changeQuote();
+setInterval(changeQuote,5000);
+
+/* ========= CHATBOT ========= */
+const chatWindow=document.getElementById("chatbotWindow");
+const chatBody=document.getElementById("chatBody");
+
+function toggleChat(){
+  const isOpen = chatWindow.style.display === "flex";
+  chatWindow.style.display = isOpen ? "none" : "flex";
+  chatWindow.style.flexDirection = "column";
+  chatWindow.setAttribute('aria-hidden', isOpen ? 'true' : 'false');
+  document.querySelector('.chatbot-btn').setAttribute('aria-expanded', String(!isOpen));
+  if(!isOpen && chatBody.innerHTML.trim()==="") showInitialOptions();
+}
+
+function showInitialOptions(){
+  addBot("Hi, I’m here with you. How can I support you today?");
+  setTimeout(()=>{
+    addOption("I feel anxious");
+    addOption("I feel sad");
+    addOption("I feel stressed");
+    addOption("I need urgent help");
+    addOption("Send me motivation");
+  },300);
+}
+
+function addBot(msg){
+  const m=document.createElement("div");
+  m.className="chat-msg bot";
+  m.textContent=msg;
+  chatBody.appendChild(m);
+  chatBody.scrollTop=chatBody.scrollHeight;
+}
+
+function addUser(msg){
+  const m=document.createElement("div");
+  m.className="chat-msg user";
+  m.textContent=msg;
+  chatBody.appendChild(m);
+  chatBody.scrollTop=chatBody.scrollHeight;
+}
+
+function addOption(text){
+  const o=document.createElement("div");
+  o.className="chat-option";
+  o.textContent=text;
+  o.onclick=()=>handleChoice(text);
+  chatBody.appendChild(o);
+  chatBody.scrollTop=chatBody.scrollHeight;
+}
+
+function handleChoice(opt){
+  addUser(opt);
+
+  let response="";
+
+  if(opt.toLowerCase().includes("anxious")){
+    response="It's okay. Take a slow breath. You're safe. You can call Tele‑MANAS at 14416 anytime.";
+  }
+  else if(opt.toLowerCase().includes("sad")){
+    response="I’m sorry you're feeling this way. AASRA (+91 9820466726) is always there to listen.";
+  }
+  else if(opt.toLowerCase().includes("stressed")){
+    response="Pause for a moment. Relax your shoulders. You're doing your best.";
+  }
+  else if(opt.toLowerCase().includes("urgent")){
+    response="Please reach out immediately: India: 14416 | Global: befrienders.org.";
+  }
+  else if(opt.toLowerCase().includes("motivation")){
+    response="You matter. Even on days you don’t feel it. You are doing better than you think.";
+  }
+
+  setTimeout(()=>addBot(response),500);
+}
+
+function sendChat(){
+  const input=document.getElementById("chatInput");
+  if(!input.value.trim()) return;
+  addUser(input.value.trim());
+  setTimeout(()=>addBot("I'm here with you. Try selecting an option above."),500);
+  input.value="";
+}
+
+/* ========= DARK MODE ========= */
+function toggleDark(){
+  const isDark = document.body.classList.toggle("dark-mode");
+  document.querySelector('.dark-toggle').setAttribute('aria-pressed', String(isDark));
+}
+
+</script>
+</body>
+</html>
